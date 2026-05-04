@@ -1,0 +1,181 @@
+{
+  "harness_version": "1.1",
+  "seeded_from": "stocks-analyzer",
+  "seeded_date": "2026-04-28",
+  "maintainer": "Lincks Morara",
+  "description": "Universal agent rules distilled from real project failures. Load BOOTSTRAP.md first. Use tags to identify relevant rules for your task.",
+  "files": {
+    "BOOTSTRAP.md": {
+      "purpose": "Always load first. Core identity, top 18 rules summary, pre-task checklist.",
+      "always_load": true
+    },
+    "user_profile.md": {
+      "purpose": "Who Lincks is, how he works, response style preferences.",
+      "always_load": true
+    }
+  },
+  "rules": [
+    {
+      "id": "R01",
+      "title": "Search Before Building",
+      "file": "rules/R01_search_before_building.md",
+      "severity": "HIGH",
+      "tags": ["collectors", "functions", "features", "any-build-task"],
+      "load_when": "about to implement any function, scraper, endpoint, or feature"
+    },
+    {
+      "id": "R02",
+      "title": "Trace the Full Read Path Before Diagnosing Storage Bugs",
+      "file": "rules/R02_trace_read_path.md",
+      "severity": "HIGH",
+      "tags": ["database", "financial-data", "storage", "bug-diagnosis"],
+      "load_when": "debugging a database column that appears to have wrong values"
+    },
+    {
+      "id": "R03",
+      "title": "Verify Data Quality Before Drawing Algorithmic Conclusions",
+      "file": "rules/R03_verify_data_quality.md",
+      "severity": "HIGH",
+      "tags": ["ml", "signals", "backtesting", "data-ingestion", "evaluation"],
+      "load_when": "evaluating algorithm performance, running backtests, or retraining models"
+    },
+    {
+      "id": "R04",
+      "title": "Timezone Awareness for Scheduled and Time-Sensitive Code",
+      "file": "rules/R04_timezone_awareness.md",
+      "severity": "HIGH",
+      "tags": ["scheduler", "cron", "datetime", "time-sensitive", "data-collection"],
+      "load_when": "writing any scheduler, cron job, or datetime calculation"
+    },
+    {
+      "id": "R05",
+      "title": "Preserve History When Renaming Entities",
+      "file": "rules/R05_preserve_history_on_rename.md",
+      "severity": "MEDIUM",
+      "tags": ["database", "tickers", "metrics", "renaming", "data-continuity"],
+      "load_when": "renaming any DB column, metric key, ticker, or entity with historical records"
+    },
+    {
+      "id": "R06",
+      "title": "Model Evaluation Gate",
+      "file": "rules/R06_model_evaluation_gate.md",
+      "severity": "HIGH",
+      "tags": ["ml", "retraining", "evaluation", "backtest", "signals"],
+      "load_when": "asked to retrain, re-evaluate, or validate an ML model"
+    },
+    {
+      "id": "R07",
+      "title": "Atomic Investigation Tasks",
+      "file": "rules/R07_atomic_investigation_tasks.md",
+      "severity": "MEDIUM",
+      "tags": ["investigation", "debugging", "agent-design", "prompting"],
+      "load_when": "designing a multi-step investigation or debugging session"
+    },
+    {
+      "id": "R08",
+      "title": "Log Failure Patterns as They Happen",
+      "file": "rules/R08_failure_pattern_logging.md",
+      "severity": "MEDIUM",
+      "tags": ["documentation", "failure-patterns", "agent-design", "project-hygiene"],
+      "load_when": "an agent just made a mistake or something needed a revert"
+    },
+    {
+      "id": "R09",
+      "title": "Verify That Quantities Make Intuitive Sense",
+      "file": "rules/R09_verify_quantities.md",
+      "severity": "HIGH",
+      "tags": ["financial-data", "position-sizing", "formulas", "calculations", "sanity-check"],
+      "load_when": "implementing or modifying any formula involving sizes, counts, rates, or financial values"
+    },
+    {
+      "id": "R10",
+      "title": "Live Code Is Truth — Docs Drift",
+      "file": "rules/R10_live_code_over_docs.md",
+      "severity": "MEDIUM",
+      "tags": ["documentation", "configuration", "feature-flags", "schedules", "debugging"],
+      "load_when": "asserting facts about live system state, schedule times, or thresholds"
+    },
+    {
+      "id": "R11",
+      "title": "Keep Registries Complete",
+      "file": "rules/R11_registry_completeness.md",
+      "severity": "MEDIUM",
+      "tags": ["registry", "monitoring", "pipelines", "health-checks", "data-pipelines"],
+      "load_when": "adding any new pipeline, collector, feature, or component to a project"
+    },
+    {
+      "id": "R12",
+      "title": "Never Assume a Scheduler Is Running",
+      "file": "rules/R12_scheduler_health.md",
+      "severity": "HIGH",
+      "tags": ["scheduler", "cron", "apscheduler", "background-jobs", "health-monitoring"],
+      "load_when": "debugging why scheduled jobs didn't fire, or adding new background jobs"
+    },
+    {
+      "id": "R13",
+      "title": "Flask Blueprint Import Safety",
+      "file": "rules/R13_flask_blueprint_import_safety.md",
+      "severity": "HIGH",
+      "tags": ["flask", "blueprints", "circular-imports", "architecture", "app-startup"],
+      "load_when": "adding a helper to app.py that blueprints might use, or getting unexplained startup crashes in a Flask app"
+    },
+    {
+      "id": "R14",
+      "title": "Abstract All Delivery and Provider Dependencies",
+      "file": "rules/R14_abstract_delivery_and_provider_dependencies.md",
+      "severity": "HIGH",
+      "tags": ["architecture", "sms", "whatsapp", "email", "llm", "abstraction", "multi-channel", "agent-design"],
+      "load_when": "writing any code that sends messages or calls an LLM — check for an existing router/wrapper before importing the SDK directly"
+    },
+    {
+      "id": "R15",
+      "title": "Async-First for Webhook Handlers",
+      "file": "rules/R15_async_first_webhook_handlers.md",
+      "severity": "HIGH",
+      "tags": ["webhooks", "sms", "whatsapp", "async", "background-jobs", "llm", "api-design"],
+      "load_when": "implementing any inbound webhook handler (SMS, WhatsApp, payment callback, file upload completion)"
+    },
+    {
+      "id": "R16",
+      "title": "Migration Idempotency",
+      "file": "rules/R16_migration_idempotency.md",
+      "severity": "HIGH",
+      "tags": ["database", "migrations", "sqlite", "deployment", "startup", "fly-io"],
+      "load_when": "writing any CREATE TABLE, ALTER TABLE ADD COLUMN, or CREATE INDEX in a migration function"
+    },
+    {
+      "id": "R17",
+      "title": "Query Column Completeness After Migrations",
+      "file": "rules/R17_query_column_completeness.md",
+      "severity": "MEDIUM",
+      "tags": ["database", "sqlite", "migrations", "queries", "silent-bugs", "schema"],
+      "load_when": "writing a SELECT against any table that has received additive migrations — check db.py for ALTER TABLE calls before writing the column list"
+    },
+    {
+      "id": "R18",
+      "title": "Multi-Tenant Scope Gate",
+      "file": "rules/R18_multi_tenant_scope_gate.md",
+      "severity": "HIGH",
+      "tags": ["multi-tenant", "architecture", "database", "agent-design", "background-jobs", "scaling"],
+      "load_when": "adding any new table, background job, agent feature, or route in a multi-tenant system"
+    }
+  ],
+  "contributing": {
+    "how_to_add_a_rule": "1. Create rules/R<N>_short_title.md using existing files as template. 2. Add entry to this manifest. 3. Add one-line summary to BOOTSTRAP.md under section 3.",
+    "how_to_add_a_project": "Add the project name and date to the source_projects array below.",
+    "source_projects": [
+      {
+        "name": "stocks-analyzer",
+        "description": "NSE quant trading platform — Pamoja Markets / Raraking Capital",
+        "rules_contributed": ["R01","R02","R03","R04","R05","R06","R07","R08","R09","R10","R11","R12"],
+        "date": "2026-04-28"
+      },
+      {
+        "name": "rent-reconciliation",
+        "description": "Domi — property intelligence platform for Kenya (Flask, SQLite, APScheduler, Africa's Talking SMS, Fly.io)",
+        "rules_contributed": ["R13","R14","R15","R16","R17","R18"],
+        "date": "2026-05-04"
+      }
+    ]
+  }
+}
