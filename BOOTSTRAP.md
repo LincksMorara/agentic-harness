@@ -98,6 +98,18 @@ Write the raw payload to a queue table, return 200, process async. Blocking on L
 No global queries, no unscoped background jobs. Going from 1 to N tenants = "run the job N times". Missing scope is invisible with one tenant and a data disaster with two.
 → `rules/R18_multi_tenant_scope_gate.md`
 
+**R19 — Admin auth must be locked before any payment infrastructure is built.**
+A breach of a data portal is a support ticket. A breach of a payment system is a financial liability. Payment callbacks, disbursement logic, and payment initiation endpoints are hard prerequisites — admin auth must be complete first, not "added later."
+→ `rules/R19_financial_security_prerequisite.md`
+
+**R20 — Use YAML registries for structured lookups in multi-agent projects.**
+DB schemas, route prefixes, job schedules, intent sets, and env vars belong in machine-readable YAML alongside narrative markdown. Agents reading prose for precise column names hallucinate. YAML makes lookups exact and auditable.
+→ `rules/R20_yaml_registries_for_agent_collaboration.md`
+
+**R21 — Upgrade portal auth before adding write or transaction capabilities.**
+Token-in-URL is sufficient for read-only views. It is not sufficient for payment initiation. Before adding any transaction endpoint to a portal, assess the consequence, then set auth to match the risk — before writing the feature code.
+→ `rules/R21_portal_auth_escalation_on_write_capability.md`
+
 ---
 
 ## 4. Quick pre-task checklist
@@ -111,5 +123,5 @@ Before starting any non-trivial task:
 
 ---
 
-*Seeded from: Pamoja Markets / stocks-analyzer (2026-04-28). R13–R18 added from Domi / rent-reconciliation (2026-05-04).*
+*Seeded from: Pamoja Markets / stocks-analyzer (2026-04-28). R13–R18 added from Domi / rent-reconciliation (2026-05-04). R19–R21 added from Domi fintech pivot session (2026-05-04). R16 extended (2026-05-06): added PRAGMA foreign_keys OFF/ON pattern for table rebuild migrations.*
 *Each new project should append learnings to `rules/` and update `manifest.json`.*

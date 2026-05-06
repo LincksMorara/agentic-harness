@@ -65,3 +65,22 @@ conn.execute("CREATE INDEX IF NOT EXISTS idx_inbound_processed ON inbound_messag
 Never drop and recreate a table to add a column. Add columns additively.
 If a column needs to be removed, leave it in the schema (SQLite doesn't support DROP COLUMN
 in older versions anyway) and stop selecting it in queries.
+
+## Special case: table rebuild when you must restructure
+
+If you genuinely need to restructure a table (change a column constraint, add NOT NULL, etc.),
+the SQLite pattern is: CREATE new table → INSERT INTO new SELECT FROM old → DROP old → RENAME new.
+
+**Critical:** `get_connection()` enables `PRAGMA foreign_keys = ON`. The `INSERT INTO new SELECT FROM old`
+step will fail with `FOREIGN KEY constraint failed` if any row has an orphaned FK reference (common in dev DBs).
+Wrap the entire rebuild block:
+
+```python
+conn.execute("PRAGMA foreign_keys = OFF")
+conn.execute("DROP VIEW IF EXISTS dependent_view")  # drop any views that depend on the table
+# ... CREATE TABLE new, INSERT INTO new SELECT FROM old, DROP TABLE old, ALTER TABLE new RENAME ...
+conn.execute("PRAGMA foreign_keys = ON")
+# Recreate any views you dropped
+```
+
+This is only for genuine structural rebuilds. The standard answer is still: add columns additively.
